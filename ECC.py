@@ -80,10 +80,10 @@ def decode_rs(encoded_package, prime):
 PRIME_SANDBOX = 257  
 
 # 1. Your original "Hi" data bytes
-message = [72, 73, 33, 10]  
+message = [72, 73]  
 
 # 2. Encode into 3 shards
-encoded_shards = encode_rs(message, total_shards=4, prime=PRIME_SANDBOX)
+encoded_shards = encode_rs(message, total_shards=len(message), prime=PRIME_SANDBOX)
 print("Generated Shards:", encoded_shards)
 
 # 3. Decode using ALL 3 shards
